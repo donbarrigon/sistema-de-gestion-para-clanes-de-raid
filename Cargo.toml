@@ -1,49 +1,52 @@
-# [package]
-# name = "sistema-de-gestion-para-clanes-de-raid"
-# version = "0.1.0"
-# edition = "2024"
-
-# [dependencies]
-# actix-web = { version = "4", features = ["openssl"] }
-# openssl = { version = "0.10" }
-# serde = { version = "1.0", features = ["derive"] }
-# # rmp-serde = "1.1"
-# rmp-serde = "1.3.0"
-# futures = "0.3.28"
-# tokio = {version = "1.32.0", features = ["full"]}
-# chrono = "0.4.42"
-# bson = "3.0.0"
-
-# [dependencies.mongodb]
-# version = "3.3.0"
-
-
 [package]
 name = "sistema-de-gestion-para-clanes-de-raid"
 version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-# Servidor web
+# ────────────────────────────────
+# 🌐 Servidor web y seguridad
+# Framework HTTP de alto rendimiento y soporte HTTPS.
 actix-web = { version = "4", features = ["openssl"] }
+# Implementación de OpenSSL utilizada por Actix Web.
 openssl = "0.10"
 
-# Serialización / deserialización
+# 🧩 Serialización / deserialización
+# Soporte de (de)serialización para JSON, MessagePack y estructuras Rust.
 serde = "1.0.188"
 rmp-serde = "1.3.0"
 serde_json = "1.0"
 
-# Asincronía y futuros
+# ────────────────────────────────
+# ⚙️ Asincronía y concurrencia
+# Futuros y combinadores para programación asíncrona.
 futures = "0.3.28"
+# Runtime asíncrono (async/await), usado por Actix y drivers de BD.
+tokio = { version = "1.32.0", features = ["full"] }
 
-# Fechas con compatibilidad serde
+# ────────────────────────────────
+# ⏰ Fechas y tiempos
+# Manejo de fechas, horas y timestamps con soporte para Serde.
 chrono = { version = "0.4", features = ["serde"] }
 
-# Inicialización global (para la conexión Mongo)
+# ────────────────────────────────
+# ✅ Validación de datos
+# Sistema de validación de estructuras con macros derive.
+validator = { version = "0.19", features = ["derive"] }
+# Expresiones regulares, comúnmente usadas junto con validator.
+regex = "1.12.2"
+
+# ────────────────────────────────
+# 🧱 Inicialización global segura
+# Permite crear singletons o datos estáticos inicializados en runtime (Lazy).
 once_cell = "1.19"
 
-tokio = {version = "1.32.0", features = ["full"]}
+# ────────────────────────────────
+# 📦 Mas dependencias
 
-# MongoDB (ya incluye BSON con serde)
+
+# ────────────────────────────────
+# 🗄️ Base de datos
+# Driver oficial de MongoDB (incluye BSON y soporte async).
 [dependencies.mongodb]
 version = "3.3.0"
